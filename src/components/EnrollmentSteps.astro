@@ -6,7 +6,9 @@ import { enrollmentSteps } from '../data/content';
   {
     enrollmentSteps.map((step) => (
       <li class="step">
-        <h3>{step.title}</h3>
+        <div class="step__heading">
+          <h3>{step.title}</h3>
+        </div>
         <p>{step.body}</p>
       </li>
     ))
