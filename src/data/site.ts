@@ -11,8 +11,13 @@ export const site = {
   careersApplyUrl:
     'https://docs.google.com/forms/d/1oe6naDOqcRPaLDrSXoKoZMRER9sJmp8KJ4PIs7TsrAw/viewform',
   ogImage: '/images/og-default.jpg',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   logo: '/images/logo.png',
   logoStacked: '/images/logo-stacked.png',
+  themeColor: '#1a3c2e',
+  backgroundColor: '#fdfbf7',
+  locale: 'en_US',
 } as const;
 
 export const nav = [
