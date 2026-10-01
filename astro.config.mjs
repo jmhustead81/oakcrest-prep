@@ -24,8 +24,5 @@ export default defineConfig({
     '/tega-cay-tour/': '/virtual-tour/?campus=tega-cay',
     '/tega-cay-info/': '/locations/tega-cay/',
     '/springfield-info/': '/locations/springfield/',
-    '/locations': '/locations/',
-    '/contact': '/contact/',
-    '/classrooms': '/classrooms/',
   },
 });
