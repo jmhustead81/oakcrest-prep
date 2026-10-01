@@ -435,10 +435,10 @@ li + li {
 
 .hero {
   position: relative;
-  /* Fill remaining viewport under sticky header so CTAs can sit above the fold */
+  /* Fit under the sticky header so bottom-aligned CTAs stay in the first viewport */
   min-height: calc(100svh - var(--header-h));
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   color: var(--color-cream);
   overflow: hidden;
   background: var(--color-forest-deep);
@@ -461,10 +461,10 @@ li + li {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    105deg,
-    rgba(16, 38, 29, 0.88) 0%,
-    rgba(16, 38, 29, 0.62) 48%,
-    rgba(16, 38, 29, 0.4) 100%
+    180deg,
+    rgba(16, 38, 29, 0.3) 0%,
+    rgba(16, 38, 29, 0.5) 42%,
+    rgba(16, 38, 29, 0.92) 100%
   );
 }
 
@@ -472,59 +472,48 @@ li + li {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: clamp(1.25rem, 3.5vh, 2.75rem) 0;
+  padding: var(--space-5) 0 var(--space-6);
   animation: rise 0.9s var(--ease) 0.15s both;
 }
 
 .hero h1 {
   color: var(--color-white);
-  max-width: 16ch;
-  margin-bottom: var(--space-3);
-  font-size: clamp(1.7rem, 2.4vw + 1rem, 3rem);
+  max-width: 14ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
 }
 
 .hero .lede {
   color: rgba(247, 243, 234, 0.88);
   margin-bottom: 0;
-  font-size: clamp(1rem, 1.1vw + 0.75rem, 1.15rem);
-  max-width: 36rem;
+  max-width: 38rem;
 }
 
 .hero .btn-row {
-  margin-top: clamp(0.85rem, 2vh, 1.35rem);
+  margin-top: 1.25rem;
 }
 
 .hero .eyebrow {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
-/* Short viewports (phones in landscape, small laptops): keep CTAs visible */
-@media (max-height: 720px) {
-  .hero {
-    min-height: calc(100svh - var(--header-h));
-    align-items: center;
-  }
-
+/* Compact only on short mobile viewports — keep the desktop composition */
+@media (max-height: 700px) and (max-width: 720px) {
   .hero h1 {
-    font-size: clamp(1.45rem, 4.5vh, 2.1rem);
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin-bottom: var(--space-2);
   }
 
   .hero .lede {
     font-size: 0.98rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .hero__content {
-    padding: 1rem 0 1.15rem;
+    padding: 0.85rem 0 1.15rem;
   }
-}
 
-@media (max-height: 560px) {
-  .hero .lede {
-    display: none;
+  .hero .btn-row {
+    margin-top: 0.85rem;
   }
 }
 
