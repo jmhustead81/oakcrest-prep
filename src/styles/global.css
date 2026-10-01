@@ -1,22 +1,25 @@
-@import '@fontsource/fraunces/400.css';
-@import '@fontsource/fraunces/600.css';
-@import '@fontsource/fraunces/700.css';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
 @import '@fontsource-variable/source-sans-3';
 
 :root {
+  /* 60% warm neutrals · 30% forest brand · 10% antique gold accent */
+  --color-cream: #fdfbf7;
+  --color-sand: #f3ebe0;
+  --color-surface: #fffcf7;
   --color-forest: #1a3c2e;
-  --color-forest-deep: #10261d;
-  --color-leaf: #2f6b4f;
+  --color-forest-deep: #0f241c;
+  --color-leaf: #3d6b52;
   --color-gold: #c4a35a;
+  --color-gold-deep: #a8873f;
   --color-gold-soft: #e8d9b0;
-  --color-cream: #f7f3ea;
-  --color-sand: #efe6d6;
-  --color-ink: #1c1a17;
-  --color-muted: #5c574e;
+  --color-ink: #1f1c18;
+  --color-muted: #6a645a;
   --color-white: #ffffff;
-  --color-border: rgba(26, 60, 46, 0.12);
+  --color-border: rgba(15, 36, 28, 0.1);
 
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', sans-serif;
 
   --space-1: 0.25rem;
@@ -29,7 +32,7 @@
   --space-8: 3.5rem;
   --space-9: 5rem;
 
-  --radius: 0.35rem;
+  --radius: 0.25rem;
   --max: 72rem;
   --header-h: 3.75rem;
 
@@ -78,22 +81,24 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.18;
   color: var(--color-forest-deep);
   margin: 0 0 var(--space-4);
 }
 
 h1 {
   font-size: clamp(1.85rem, 4.2vw, 3.15rem);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 h2 {
   font-size: clamp(1.5rem, 3vw, 2.15rem);
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
 }
 
 p {
@@ -152,11 +157,12 @@ li + li {
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-gold-deep);
   margin-bottom: var(--space-3);
 }
 
@@ -196,8 +202,8 @@ li + li {
 }
 
 .btn--primary:hover {
-  background: var(--color-gold-soft);
-  color: var(--color-forest-deep);
+  background: var(--color-gold-deep);
+  color: var(--color-cream);
 }
 
 .btn--secondary {
@@ -212,14 +218,14 @@ li + li {
 }
 
 .btn--ghost {
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   color: var(--color-cream);
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(253, 251, 247, 0.45);
 }
 
 .btn--ghost:hover {
   background: var(--color-cream);
-  color: var(--color-forest);
+  color: var(--color-forest-deep);
 }
 
 .btn-row {
@@ -234,15 +240,15 @@ li + li {
   color: inherit;
   height: 100%;
   padding: var(--space-5);
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .card-link:hover {
-  border-color: var(--color-gold);
-  transform: translateY(-3px);
+  border-color: var(--color-forest);
+  transform: translateY(-2px);
   color: inherit;
   text-decoration: none;
 }
@@ -320,8 +326,8 @@ li + li {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 243, 234, 0.92);
-  backdrop-filter: blur(10px);
+  background: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -363,7 +369,7 @@ li + li {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -391,7 +397,7 @@ li + li {
 
 .nav a:hover,
 .nav a[aria-current='page'] {
-  background: rgba(196, 163, 90, 0.2);
+  background: rgba(26, 60, 46, 0.08);
   color: var(--color-forest-deep);
 }
 
@@ -561,8 +567,8 @@ li + li {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 999px;
-  background: var(--color-gold);
-  color: var(--color-forest-deep);
+  background: var(--color-forest);
+  color: var(--color-cream);
   font-weight: 800;
   margin-bottom: var(--space-3);
 }
@@ -710,16 +716,16 @@ li + li {
   display: inline-block;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: rgba(196, 163, 90, 0.2);
+  background: rgba(26, 60, 46, 0.08);
   color: var(--color-forest);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .pill--light {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
   color: var(--color-gold-soft);
 }
 
