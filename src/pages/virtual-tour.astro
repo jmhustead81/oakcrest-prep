@@ -31,7 +31,7 @@ const initial =
     <div class="container stack-md">
       <div class="tabs" role="tablist" aria-label="Campus tours" data-tour-tabs>
         {
-          tourLocations.map((loc, i) => (
+          tourLocations.map((loc) => (
             <button
               class="tab"
               type="button"
@@ -74,8 +74,8 @@ const initial =
               poster={loc.tour!.poster || '/images/tour-ballantyne.jpg'}
             />
             <div class="btn-row">
-              <Button href={`/locations/${loc.slug}/#tour-request`} label={`Schedule ${loc.name} tour`} />
-              <Button href={`/locations/${loc.slug}/`} label={`${loc.name} campus details`} variant="secondary" />
+              <Button href={`/locations/${loc.slug}/#tour-request`} label={`Schedule ${loc.name} Tour`} />
+              <Button href={`/locations/${loc.slug}/`} label={`${loc.name} Campus Details`} variant="secondary" />
             </div>
           </div>
         ))

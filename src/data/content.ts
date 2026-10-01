@@ -23,15 +23,15 @@ export const differentiators = [
 
 export const enrollmentSteps = [
   {
-    title: 'Schedule a tour',
+    title: 'Schedule a Tour',
     body: 'Contact your preferred campus or complete the form on that location’s page. Saturday tours are available 10:00 AM–12:00 PM.',
   },
   {
-    title: 'Visit campus',
+    title: 'Visit Campus',
     body: 'See age-appropriate classrooms and enrichment spaces, and meet the team. You can also start with a virtual tour from home.',
   },
   {
-    title: 'Begin enrollment',
+    title: 'Begin Enrollment',
     body: 'After your tour or form submission, we will follow up with next steps.',
   },
 ] as const;

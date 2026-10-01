@@ -23,8 +23,8 @@ import { differentiators, careProof, includedHighlights } from '../data/content'
       <h1>{site.tagline}</h1>
       <p class="lede">{site.supportLine}</p>
       <div class="btn-row">
-        <Button href="/locations/" label="Schedule a tour" />
-        <Button href="/virtual-tour/" label="Virtual tour" variant="ghost" />
+        <Button href="/locations/" label="Schedule a Tour" />
+        <Button href="/virtual-tour/" label="Virtual Tour" variant="ghost" />
       </div>
     </div>
   </section>
@@ -74,8 +74,8 @@ import { differentiators, careProof, includedHighlights } from '../data/content'
             Explore our Matterport walkthrough from home, then visit in person on a weekday or Saturday tour window.
           </p>
           <div class="btn-row" style="margin-top: 1.25rem;">
-            <Button href="/virtual-tour/" label="Open virtual tours" />
-            <Button href="/locations/" label="Book an in-person tour" variant="secondary" />
+            <Button href="/virtual-tour/" label="Open Virtual Tours" />
+            <Button href="/locations/" label="Book an In-Person Tour" variant="secondary" />
           </div>
         </div>
         <TourEmbed
@@ -99,7 +99,7 @@ import { differentiators, careProof, includedHighlights } from '../data/content'
           classrooms.map((room) => (
             <a class="card-link" href={`/classrooms/${room.slug}/`}>
               <h3>{room.title}</h3>
-              <p>{room.summary.slice(0, 110)}…</p>
+              <p>{room.summary}</p>
             </a>
           ))
         }
@@ -152,8 +152,8 @@ import { differentiators, careProof, includedHighlights } from '../data/content'
       </div>
       <EnrollmentSteps />
       <div class="btn-row">
-        <Button href="/locations/" label="Choose a campus" />
-        <Button href="/contact/" label="Contact us" variant="ghost" />
+        <Button href="/locations/" label="Choose a Campus" />
+        <Button href="/contact/" label="Contact Us" variant="ghost" />
       </div>
     </div>
   </section>

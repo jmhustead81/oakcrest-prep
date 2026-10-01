@@ -22,7 +22,7 @@ export const classrooms: Classroom[] = [
       'Individualized cribs and safe sleeping practice',
     ],
     engage: [
-      'Explorative tummy-time',
+      'Exploratory tummy time',
       'Sitting, crawling, and walking activities',
       'Sensory play',
       'Sign-language development to express needs and wants',
@@ -79,7 +79,7 @@ export const classrooms: Classroom[] = [
       'Our Toddler classrooms build on earlier skills as children gain confidence and independence on the path toward preschool.',
     offers: [
       'An experienced and loving staff',
-      'Increased opportunities for decision making',
+      'Increased opportunities for decision-making',
       'Additional enrichment programs',
       'A supportive classroom to foster independence and growth',
     ],
@@ -107,7 +107,7 @@ export const classrooms: Classroom[] = [
     slug: 'preschool',
     title: 'Preschool',
     summary:
-      'Once children enter the Preschool Program, they become focused on preparing for kindergarten. Preschoolers have gained enough skills, confidence, and experience to begin putting everything into action.',
+      'When children enter the Preschool Program, the focus turns to kindergarten preparation. Preschoolers have gained enough skills, confidence, and experience to begin putting everything into action.',
     offers: [
       'Experienced and degreed staff',
       'Additional learning centers',
@@ -124,7 +124,7 @@ export const classrooms: Classroom[] = [
       'Sharpen self-help skills such as zipping jackets and post-meal clean-up',
       'Build character traits',
       'Participate in cooperative play',
-      'Learn strategies to problem solve',
+      'Learn strategies to solve problems',
     ],
     nextStepTitle: 'Transitioning to Pre-Kindergarten',
     nextStep: [
@@ -138,12 +138,12 @@ export const classrooms: Classroom[] = [
     slug: 'pre-k',
     title: 'Pre-K',
     summary:
-      'As children enter Pre-K, preparation for kindergarten goes into high gear. Our goal is to grow well-rounded, confident learners ready to put acquired skills to use.',
+      'As children enter Pre-K, preparation for kindergarten accelerates. Our goal is to help children become well-rounded, confident learners ready to put their skills to use.',
     offers: [
       'Supportive, experienced, educated staff',
-      'Classroom environment conducive to self-guided learning',
-      'Access to the maximum number of enrichments and all resource rooms',
-      'Transitioning out of nap to prepare for an all-school-day schedule',
+      'A classroom environment that supports self-guided learning',
+      'Access to the full range of enrichments and resource rooms',
+      'A gradual transition out of nap to prepare for a full school-day schedule',
     ],
     engage: [
       'Collaborative learning opportunities',
@@ -155,12 +155,12 @@ export const classrooms: Classroom[] = [
       'Practice independence',
       'Develop character traits',
       'Attempt to solve peer conflicts with less adult assistance',
-      'Exhibit manners and proper communication skills',
+      'Exhibit manners and strong communication skills',
     ],
-    nextStepTitle: 'Developing a kindergartener',
+    nextStepTitle: 'Ready for kindergarten',
     nextStep: [
       'Confidence to enter public school with skills from our program',
-      'Creative thinkers who apply learning concepts to new areas',
+      'Creative thinking and the ability to apply learning in new ways',
       'Leadership through service and example',
       'Strong foundational literacy and social readiness',
     ],
@@ -169,7 +169,7 @@ export const classrooms: Classroom[] = [
     slug: 'transitional-kindergarten',
     title: 'Transitional Kindergarten',
     summary:
-      'Transitional Kindergarten serves children who turn 5 within the first few months after the school year begins and miss the public kindergarten cutoff—while still working on kindergarten goals.',
+      'Transitional Kindergarten serves children who turn 5 shortly after the school year begins and miss the public kindergarten cutoff date, while continuing to work toward kindergarten goals.',
     offers: [
       'Experienced, highly educated staff',
       'Classroom designed for independent and small-group learning',
