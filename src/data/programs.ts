@@ -9,7 +9,7 @@ export type ProgramPage = {
 export const programsIndex = {
   title: 'Programs',
   intro:
-    'Oakcrest combines a research-based core curriculum with phonics, character education, Spanish, sign language for our youngest learners, and enrichment beyond a single classroom.',
+    'A research-based core curriculum paired with phonics, character education, Spanish, sign language for our youngest learners, and enrichment beyond the classroom.',
 };
 
 export const programs: ProgramPage[] = [
@@ -19,7 +19,7 @@ export const programs: ProgramPage[] = [
     summary:
       'Learn Every Day and Letterland form the academic foundation of our educational preschool program.',
     body: [
-      'At Oakcrest Preparatory Academy, we are an academic, educational based preschool where core curriculum choice is critical to the educational foundation of our program. Learn Every Day was developed based on the latest research of how children learn best. Principles outlined by the National Association for the Education of Young Children (NAEYC) as being crucial components of best practice were used as the cornerstone for this curriculum. Each of the 36 thematic units is developmentally appropriate.',
+      'At Oakcrest Preparatory Academy, we are an academic, education-based preschool where core curriculum choice is critical to the educational foundation of our program. Learn Every Day was developed based on the latest research of how children learn best. Principles outlined by the National Association for the Education of Young Children (NAEYC) as being crucial components of best practice were used as the cornerstone for this curriculum. Each of the 36 thematic units is developmentally appropriate.',
       'Learn Every Day is a flexible curriculum teachers can adapt to the needs and academic levels of children in their classroom. It recognizes that teachers are innovative and creative—able to select books, songs, or games that fit a particular group. Every child learns differently, so the program allows teachers to plan activities that meet individual needs. Each day includes opportunities for sensory play, music, movement, math, science, social studies, self-help skills, social development, gross motor development, literacy, art, and more.',
       'The goal is a positive classroom community filled with meaningful learning. A key concept is introduced and related ideas are presented to allow open-ended, child-directed thinking. Teachers guide children toward deeper vertical thinking patterns through open-ended questions and exploration. Students actively construct their own learning while being gently guided by their teacher.',
       'Learn Every Day is coupled with Letterland, our phonics program, for a well-rounded learning experience. Letterland teaches phonics using a story-based approach that engages students through story logic, music, actions, alliteration, movement, art, songs, sensory play, games, and role-playing. Systematic instruction increases accuracy in decoding and word recognition. Letterland aligns with the Common Core and is widely adopted by public school systems in North and South Carolina. All children ages one and up enjoy Letterland in their classroom—characters are introduced early so that by Pre-Kindergarten children recognize characters, letters, and sounds, creating an easy transition to blending sounds and reading.',

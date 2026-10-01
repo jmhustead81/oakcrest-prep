@@ -14,7 +14,7 @@ export const classrooms: Classroom[] = [
     slug: 'infants',
     title: 'Infants',
     summary:
-      'In our infant classroom we plant the seeds of learning by creating a safe, nurturing, and trusting environment. Our teachers cater to the individual needs of each child, so your infant can grow to their fullest potential.',
+      'Our infant classroom is a safe, calm environment where teachers respond to each child’s individual needs—so your baby can thrive.',
     offers: [
       'An experienced and loving staff',
       'Personalized daily schedules for feeding, sleeping, and activities',
@@ -76,7 +76,7 @@ export const classrooms: Classroom[] = [
     slug: 'toddler',
     title: 'Toddler',
     summary:
-      'Our Toddler classrooms build on earlier skills and begin to shape young preschoolers. As children gain confidence in their abilities, they can truly start to grow.',
+      'Our Toddler classrooms build on earlier skills as children gain confidence and independence on the path toward preschool.',
     offers: [
       'An experienced and loving staff',
       'Increased opportunities for decision making',

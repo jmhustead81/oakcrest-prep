@@ -3,10 +3,10 @@ export const site = {
   shortName: 'Oakcrest Prep',
   url: 'https://oakcrestprep.com',
   description:
-    'Oakcrest Preparatory Academy provides high-quality, educational childcare for children ages 6 weeks through Pre-Kindergarten, plus school-age care, across the Charlotte metro and Lakewood Ranch, FL.',
-  tagline: 'Providing the highest quality, educational based childcare available.',
+    'Oakcrest Preparatory Academy provides high-quality, education-based childcare for children ages 6 weeks through Pre-Kindergarten, plus school-age care, across the Charlotte metro and Lakewood Ranch, FL.',
+  tagline: 'High-quality, education-based childcare—built around every child’s early years.',
   supportLine:
-    'We grow the whole child through a nurturing environment, strong curriculum, and enrichment that prepares children for school and life.',
+    'Safe classrooms, a strong curriculum, and enriching experiences that prepare children for school and for life.',
   email: 'Ballantyne@OakcrestPrep.com',
   careersApplyUrl:
     'https://docs.google.com/forms/d/1oe6naDOqcRPaLDrSXoKoZMRER9sJmp8KJ4PIs7TsrAw/viewform',

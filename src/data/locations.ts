@@ -54,7 +54,7 @@ export const locations: Location[] = [
       embedUrl: 'https://my.matterport.com/show/?m=1oWiDtRzdrp',
       poster: '/images/tour-ballantyne.jpg',
     },
-    shortBlurb: 'Our Pineville campus serving the Ballantyne area with full-day care and Saturday tours.',
+    shortBlurb: 'Serving the Ballantyne area from Pineville with full-day care and Saturday tour hours.',
   },
   {
     slug: 'rivergate',
@@ -150,7 +150,7 @@ export const locations: Location[] = [
       'https://docs.google.com/forms/d/e/1FAIpQLSeD_8HkfmPMtMhZjhQtOjhVdGxDSYX6CYUETC0sEWw20qKakQ/viewform?embedded=true',
     tour: null,
     comingSoon: 'Coming Fall 2026',
-    shortBlurb: 'Our newest campus in Bradenton, Florida—opening Fall 2026. Inquire now for enrollment interest.',
+    shortBlurb: 'Our newest campus in Bradenton, Florida—opening Fall 2026. Reach out to share your interest in enrollment.',
   },
 ];
 
