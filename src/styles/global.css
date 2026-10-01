@@ -25,13 +25,13 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 6rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
+  --space-9: 5rem;
 
   --radius: 0.35rem;
   --max: 72rem;
-  --header-h: 4.25rem;
+  --header-h: 3.75rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -84,12 +84,12 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-size: clamp(1.85rem, 4.2vw, 3.15rem);
   letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
 }
 
 h3 {
@@ -119,11 +119,21 @@ li + li {
 }
 
 .section {
-  padding: var(--space-8) 0;
+  padding: var(--space-7) 0;
 }
 
 .section--tight {
-  padding: var(--space-6) 0;
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: var(--space-8) 0;
+  }
+
+  .section--tight {
+    padding: var(--space-6) 0 var(--space-7);
+  }
 }
 
 .section--forest {
@@ -284,7 +294,7 @@ li + li {
 }
 
 .prose h2 {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
 }
 
 .prose h2:first-child {
@@ -321,6 +331,7 @@ li + li {
   justify-content: space-between;
   gap: 1rem;
   min-height: var(--header-h);
+  padding-block: 0.35rem;
 }
 
 .brand {
@@ -337,8 +348,8 @@ li + li {
 }
 
 .brand img {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.35rem;
+  height: 2.35rem;
   object-fit: contain;
 }
 
@@ -424,9 +435,10 @@ li + li {
 
 .hero {
   position: relative;
-  min-height: min(92vh, 46rem);
-  display: grid;
-  align-items: end;
+  /* Fill remaining viewport under sticky header so CTAs can sit above the fold */
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
   color: var(--color-cream);
   overflow: hidden;
   background: var(--color-forest-deep);
@@ -449,35 +461,85 @@ li + li {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(16, 38, 29, 0.35) 0%,
-    rgba(16, 38, 29, 0.55) 45%,
-    rgba(16, 38, 29, 0.92) 100%
+    105deg,
+    rgba(16, 38, 29, 0.88) 0%,
+    rgba(16, 38, 29, 0.62) 48%,
+    rgba(16, 38, 29, 0.4) 100%
   );
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  padding: var(--space-8) 0 var(--space-7);
+  width: 100%;
+  padding: clamp(1.25rem, 3.5vh, 2.75rem) 0;
   animation: rise 0.9s var(--ease) 0.15s both;
 }
 
 .hero h1 {
   color: var(--color-white);
-  max-width: 14ch;
+  max-width: 16ch;
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.7rem, 2.4vw + 1rem, 3rem);
 }
 
 .hero .lede {
   color: rgba(247, 243, 234, 0.88);
+  margin-bottom: 0;
+  font-size: clamp(1rem, 1.1vw + 0.75rem, 1.15rem);
+  max-width: 36rem;
+}
+
+.hero .btn-row {
+  margin-top: clamp(0.85rem, 2vh, 1.35rem);
+}
+
+.hero .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+/* Short viewports (phones in landscape, small laptops): keep CTAs visible */
+@media (max-height: 720px) {
+  .hero {
+    min-height: calc(100svh - var(--header-h));
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.45rem, 4.5vh, 2.1rem);
+  }
+
+  .hero .lede {
+    font-size: 0.98rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero__content {
+    padding: 1rem 0 1.15rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .hero .lede {
+    display: none;
+  }
 }
 
 .page-hero {
-  padding: var(--space-8) 0 var(--space-6);
+  padding: var(--space-6) 0 var(--space-5);
   background:
     radial-gradient(circle at 12% 20%, rgba(196, 163, 90, 0.18), transparent 40%),
     radial-gradient(circle at 88% 10%, rgba(47, 107, 79, 0.12), transparent 35%),
     var(--color-sand);
+}
+
+@media (min-width: 900px) {
+  .page-hero {
+    padding: var(--space-7) 0 var(--space-6);
+  }
 }
 
 .page-hero .lede {
@@ -617,7 +679,7 @@ li + li {
 .site-footer {
   background: var(--color-forest-deep);
   color: rgba(247, 243, 234, 0.85);
-  padding: var(--space-7) 0 var(--space-5);
+  padding: var(--space-6) 0 var(--space-4);
 }
 
 .site-footer a {
@@ -677,7 +739,13 @@ li + li {
 }
 
 .stack-md > * + * {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .stack-md > * + * {
+    margin-top: var(--space-5);
+  }
 }
 
 @keyframes heroFade {
