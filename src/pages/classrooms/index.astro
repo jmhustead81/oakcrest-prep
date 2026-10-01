@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { classrooms } from '../../data/classrooms';
+---
+
+<BaseLayout
+  title="Classrooms"
+  description="Oakcrest classrooms from Infants through School Age—age-appropriate environments, curriculum, and enrichment at every stage."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Classrooms</p>
+      <h1>Choose a classroom</h1>
+      <p class="lede">
+        Each age group has carefully designed spaces, furniture, and materials matched to developmental stages—plus
+        enrichment rooms and playgrounds built for growth through play.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid-3">
+        {
+          classrooms.map((room) => (
+            <a class="card-link" href={`/classrooms/${room.slug}/`}>
+              <h3>{room.title}</h3>
+              <p>{room.summary}</p>
+              <p style="margin-top: 0.75rem; color: var(--color-leaf); font-weight: 700;">Learn more →</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

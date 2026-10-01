@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { programs, programsIndex } from '../../data/programs';
+---
+
+<BaseLayout title="Programs" description={programsIndex.intro}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Programs</p>
+      <h1>{programsIndex.title}</h1>
+      <p class="lede">{programsIndex.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid-2">
+        {
+          programs.map((program) => (
+            <a class="card-link" href={`/programs/${program.slug}/`}>
+              <h3>{program.title}</h3>
+              <p>{program.summary}</p>
+              <p style="margin-top: 0.75rem; color: var(--color-leaf); font-weight: 700;">Learn more →</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

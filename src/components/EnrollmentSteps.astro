@@ -1,0 +1,14 @@
+---
+import { enrollmentSteps } from '../data/content';
+---
+
+<ol class="steps">
+  {
+    enrollmentSteps.map((step) => (
+      <li class="step">
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </li>
+    ))
+  }
+</ol>

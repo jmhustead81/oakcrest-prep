@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { locations } from '../data/locations';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Oakcrest Preparatory Academy by campus—phone, email, address, and tour request links for Ballantyne, Rivergate, Tega Cay, Springfield, and Lakewood Ranch."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Contact us</h1>
+      <p class="lede">
+        We would love to hear from you! Select your location below for contact information and tour requests.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container grid-2">
+      {
+        locations.map((loc) => (
+          <article class="card-link" style="cursor: default;">
+            {loc.comingSoon && <span class="pill">{loc.comingSoon}</span>}
+            <h3 style="margin-top: 0.5rem;">{loc.name}</h3>
+            <p>
+              <a href={`tel:${loc.phoneTel}`}>{loc.phone}</a>
+              <br />
+              <a href={`mailto:${loc.email}`}>{loc.email}</a>
+            </p>
+            <p>
+              {loc.addressLines.join(', ')}
+              <br />
+              {loc.cityStateZip}
+            </p>
+            <p>
+              {loc.hoursWeekday}
+              <br />
+              {loc.hoursSaturday}
+            </p>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <Button href={`/locations/${loc.slug}/`} label="Campus page" variant="secondary" />
+              <Button href={loc.googleFormUrl} label="Tour form" variant="secondary" external />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

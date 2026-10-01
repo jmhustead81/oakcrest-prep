@@ -1,0 +1,24 @@
+---
+import type { Location } from '../data/locations';
+
+type Props = { location: Location };
+const { location } = Astro.props;
+---
+
+<a class="card-link" href={`/locations/${location.slug}/`}>
+  {
+    location.comingSoon ? (
+      <span class="pill">{location.comingSoon}</span>
+    ) : (
+      <span class="pill">{location.region}</span>
+    )
+  }
+  <h3 style="margin-top: 0.75rem;">{location.name}</h3>
+  <p>
+    {location.addressLines.join(', ')}
+    <br />
+    {location.cityStateZip}
+  </p>
+  <p><strong>{location.phone}</strong></p>
+  <p style="margin-top: 0.75rem; color: var(--color-leaf); font-weight: 700;">Learn more →</p>
+</a>

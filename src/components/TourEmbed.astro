@@ -1,0 +1,48 @@
+---
+type Props = {
+  title: string;
+  embedUrl: string;
+  poster?: string;
+  caption?: string;
+};
+
+const { title, embedUrl, poster = '/images/tour-ballantyne.jpg', caption } = Astro.props;
+const id = `tour-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<figure class="stack-sm">
+  <div class="tour-shell" data-tour data-src={embedUrl} data-title={title} id={id}>
+    <button
+      type="button"
+      class="tour-shell__poster"
+      style={`background-image: url('${poster}')`}
+      data-tour-launch
+      aria-label={`Launch ${title}`}
+    >
+      <span class="tour-shell__cta">
+        <span class="tour-shell__play" aria-hidden="true">▶</span>
+        <span>Launch tour</span>
+      </span>
+    </button>
+  </div>
+  {caption && <figcaption style="color: var(--color-muted); font-size: 0.95rem;">{caption}</figcaption>}
+</figure>
+
+<script>
+  function wire(root: Element) {
+    const launch = root.querySelector('[data-tour-launch]');
+    const src = root.getAttribute('data-src');
+    const title = root.getAttribute('data-title') || 'Virtual tour';
+    launch?.addEventListener('click', () => {
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title;
+      iframe.allow = 'xr-spatial-tracking; fullscreen; accelerometer; magnetometer; gyroscope';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      root.replaceChildren(iframe);
+    });
+  }
+  document.querySelectorAll('[data-tour]').forEach(wire);
+</script>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { locations } from '../data/locations';
+---
+
+<BaseLayout
+  title="About"
+  description="Mission, philosophy, and general information about Oakcrest Preparatory Academy—educational childcare blending Traditional and Montessori approaches."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About Oakcrest</p>
+      <h1>About Oakcrest Preparatory Academy</h1>
+      <p class="lede">
+        We intend to provide the highest quality, educational based childcare available—and grow the whole child.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container prose">
+      <h2>Our Mission</h2>
+      <p>
+        At Oakcrest Preparatory Academy, we intend to provide the highest quality, educational based childcare
+        available. We value the opportunity to care for your child during his or her important early years, and our
+        primary goal is to provide a safe, loving, and stimulating environment. We will accomplish this goal by:
+      </p>
+      <ul>
+        <li>
+          Providing an outstanding curriculum and enrichment programs that will promote your child’s emotional,
+          social, intellectual and physical development.
+        </li>
+        <li>Recognizing that your child is unique and encouraging expressions of individuality.</li>
+        <li>Enhancing your child’s self-esteem, imagination and desire to learn.</li>
+        <li>Partnering with our parents and teachers to create an atmosphere of mutual trust and respect.</li>
+      </ul>
+
+      <h2>Our Philosophy</h2>
+      <p>
+        Our educational philosophy encourages a learning environment that stimulates and nurtures children’s growth
+        and development. Our unique learning atmosphere incorporates a careful blend of Traditional and Montessori
+        styles of learning through teacher directed activities and structured play. We believe each child should be
+        provided with experiences that build self-esteem, which are essential in the adjusting, exploring, and growing
+        stages of child development. This approach ensures each child’s learning experience at Oakcrest will be
+        nurtured at the proper pace and level, and will provide them with the educational foundation for a bright
+        future.
+      </p>
+      <p>
+        Our teaching philosophy at Oakcrest Preparatory Academy offers a carefully balanced program of a full day of
+        developmentally and age appropriate lessons and activities that your child will enjoy. We believe each child
+        is unique and our teaching philosophy incorporates structured activities while remaining flexible enough to
+        foster self-discovery that will help each child explore and learn at their own pace. Our teachers help each
+        child be the best he or she can be.
+      </p>
+
+      <h2>General Information</h2>
+      <p>
+        Oakcrest Preparatory Academy offers full-time childcare and preschool services to children ages 6 weeks to
+        Pre-Kindergarten and a school age program for elementary school children. Our facility has a healthy
+        full-service kitchen, an indoor community atrium, an art studio, a sensory/tactile room, and a Technology
+        Center. Oakcrest offers a full range of curriculum that is designed to educate the whole child and use our
+        full-service enrichment spaces to supplement your child’s day with fun and exploration.
+      </p>
+
+      <h2>Enrollment</h2>
+      <p>
+        For enrollment information, please contact us to take a tour or complete the form on your location’s page and
+        we will contact you.
+      </p>
+      <div class="btn-row" style="margin-top: 1.25rem;">
+        <Button href="/locations/" label="Schedule a tour" />
+        <Button href="/virtual-tour/" label="Virtual tour" variant="secondary" />
+      </div>
+
+      <h2>Our campuses</h2>
+      <ul>
+        {
+          locations.map((loc) => (
+            <li>
+              <a href={`/locations/${loc.slug}/`}>
+                {loc.name}
+                {loc.comingSoon ? ` — ${loc.comingSoon}` : ` — ${loc.cityStateZip}`}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

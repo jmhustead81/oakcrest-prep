@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import LocationCard from '../components/LocationCard.astro';
+import TourEmbed from '../components/TourEmbed.astro';
+import EnrollmentSteps from '../components/EnrollmentSteps.astro';
+import { site } from '../data/site';
+import { locations } from '../data/locations';
+import { classrooms } from '../data/classrooms';
+import { differentiators, careProof, includedHighlights } from '../data/content';
+---
+
+<BaseLayout
+  description="Educational childcare across Charlotte metro and Lakewood Ranch, FL. Tour our campuses, explore Learn Every Day curriculum, and grow the whole child with Oakcrest Preparatory Academy."
+>
+  <section class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <img src="/images/tour-ballantyne.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="container hero__content">
+      <p class="eyebrow">Oakcrest Preparatory Academy</p>
+      <h1>{site.tagline}</h1>
+      <p class="lede">{site.supportLine}</p>
+      <div class="btn-row" style="margin-top: 1.5rem;">
+        <Button href="/locations/" label="Schedule a tour" />
+        <Button href="/virtual-tour/" label="Virtual tour" variant="ghost" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-md">
+      <div>
+        <p class="eyebrow">Why families choose Oakcrest</p>
+        <h2>Growing the whole child</h2>
+        <p class="lede">
+          Environment, education, development, and experience—anchored in real programs you can see on a tour.
+        </p>
+      </div>
+      <div class="grid-3">
+        {
+          differentiators.map((item) => (
+            <article class="card-link" style="cursor: default;">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container stack-md">
+      <div>
+        <p class="eyebrow">Campuses</p>
+        <h2>Five locations—and growing</h2>
+        <p class="lede">Find your campus, review hours, and request a tour. Lakewood Ranch opens Fall 2026.</p>
+      </div>
+      <div class="grid-3">
+        {locations.map((location) => <LocationCard location={location} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-md">
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <p class="eyebrow">See inside</p>
+          <h2>Take a virtual tour of our facility</h2>
+          <p class="lede">
+            Explore our Matterport walkthrough from home, then visit in person on a weekday or Saturday tour window.
+          </p>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <Button href="/virtual-tour/" label="Open virtual tours" />
+            <Button href="/locations/" label="Book an in-person tour" variant="secondary" />
+          </div>
+        </div>
+        <TourEmbed
+          title="Oakcrest Preparatory Academy Matterport tour"
+          embedUrl="https://my.matterport.com/show/?m=1oWiDtRzdrp"
+          poster="/images/tour-ballantyne.jpg"
+          caption="Powered by Matterport — launch when you are ready to explore."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container stack-md">
+      <div>
+        <p class="eyebrow">Classrooms</p>
+        <h2>Ages 6 weeks through school age</h2>
+      </div>
+      <div class="grid-4">
+        {
+          classrooms.map((room) => (
+            <a class="card-link" href={`/classrooms/${room.slug}/`}>
+              <h3>{room.title}</h3>
+              <p>{room.summary.slice(0, 110)}…</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-md">
+      <div>
+        <p class="eyebrow">Care & trust</p>
+        <h2>How we care for children and families</h2>
+        <p class="lede">Drawn from our Environment pillar—safety, trust, and prepared teachers.</p>
+      </div>
+      <div class="grid-3">
+        {
+          careProof.map((item) => (
+            <article class="card-link" style="cursor: default;">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div>
+        <h3>What’s included in the Oakcrest experience</h3>
+        <ul>
+          {includedHighlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>
+          Find us on Facebook for campus community updates:
+          <a href="https://www.facebook.com/oakcrestballantyne/" target="_blank" rel="noopener noreferrer">Ballantyne</a>,
+          <a href="https://www.facebook.com/OPArivergate/" target="_blank" rel="noopener noreferrer">Rivergate</a>,
+          <a href="https://www.facebook.com/OPATegaCay/" target="_blank" rel="noopener noreferrer">Tega Cay</a>.
+          Prefer Google Maps? Each campus page links to that location’s place listing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--forest">
+    <div class="container stack-md">
+      <div>
+        <p class="eyebrow">Enrollment</p>
+        <h2>Tour → Visit → Enroll</h2>
+        <p style="max-width: 40rem; color: rgba(247,243,234,0.85);">
+          For enrollment information, contact us to take a tour or complete the form on your location’s page and we
+          will contact you.
+        </p>
+      </div>
+      <EnrollmentSteps />
+      <div class="btn-row">
+        <Button href="/locations/" label="Choose a campus" />
+        <Button href="/contact/" label="Contact us" variant="ghost" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

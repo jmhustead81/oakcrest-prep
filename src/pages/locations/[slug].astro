@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import TourEmbed from '../../components/TourEmbed.astro';
+import { locations, getLocation } from '../../data/locations';
+import { includedHighlights } from '../../data/content';
+import { classrooms } from '../../data/classrooms';
+
+export function getStaticPaths() {
+  return locations.map((location) => ({
+    params: { slug: location.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const location = getLocation(slug!);
+if (!location) throw new Error(`Unknown location: ${slug}`);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Preschool',
+  name: `${location.name} — Oakcrest Preparatory Academy`,
+  url: `https://oakcrestprep.com/locations/${location.slug}/`,
+  telephone: location.phoneTel,
+  email: location.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: location.addressLines.join(', '),
+    addressLocality: location.cityStateZip.split(',')[0]?.trim(),
+    addressRegion: location.cityStateZip.split(',')[1]?.trim().split(' ')[0],
+    postalCode: location.cityStateZip.split(' ').pop(),
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '18:30',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={location.name}
+  description={`${location.name} campus of Oakcrest Preparatory Academy in ${location.cityStateZip}. Hours, tour request, map, and contact information.`}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container stack-sm">
+      {location.comingSoon && <span class="pill">{location.comingSoon}</span>}
+      <p class="eyebrow">{location.region}</p>
+      <h1>Oakcrest Preparatory Academy {location.name}</h1>
+      <p class="lede">{location.shortBlurb}</p>
+      <div class="btn-row" style="margin-top: 1rem;">
+        <Button href="#tour-request" label="Schedule a tour" />
+        {
+          location.tour && (
+            <Button href={`/virtual-tour/?campus=${location.slug}`} label="Virtual tour" variant="secondary" />
+          )
+        }
+        <Button href={`tel:${location.phoneTel}`} label={location.phone} variant="secondary" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container grid-2">
+      <div class="stack-md">
+        <div>
+          <h2>Contact information</h2>
+          <p>
+            <strong>Address</strong><br />
+            {location.addressLines.map((line) => (
+              <>
+                {line}
+                <br />
+              </>
+            ))}
+            {location.cityStateZip}
+          </p>
+          <p>
+            <strong>Phone:</strong>
+            <a href={`tel:${location.phoneTel}`}>{location.phone}</a>
+            <br />
+            <strong>Email:</strong>
+            <a href={`mailto:${location.email}`}>{location.email}</a>
+          </p>
+          <p>
+            <strong>Hours of operation</strong><br />
+            {location.hoursWeekday}
+            <br />
+            {location.hoursSaturday}
+          </p>
+          {
+            location.facebookUrl && (
+              <p>
+                <a href={location.facebookUrl} target="_blank" rel="noopener noreferrer">
+                  Follow on Facebook
+                </a>
+              </p>
+            )
+          }
+          <p>
+            <a href={location.mapsPlaceUrl} target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h2>Ages & classrooms</h2>
+          <p>Programs from infants through school age. Explore each classroom for developmental focus.</p>
+          <ul>
+            {
+              classrooms.map((room) => (
+                <li>
+                  <a href={`/classrooms/${room.slug}/`}>{room.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h2>What’s included</h2>
+          <ul>
+            {includedHighlights.map((item) => <li>{item}</li>)}
+          </ul>
+          <p>
+            Tuition varies by age and schedule—ask during your tour. For enrollment information, complete the form
+            below and we will contact you.
+          </p>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <iframe
+          class="map-frame"
+          src={location.mapsEmbedUrl}
+          title={`Map of Oakcrest ${location.name}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+
+        {
+          location.tour ? (
+            <div>
+              <h2>{location.tour.label}</h2>
+              <TourEmbed
+                title={`${location.name} ${location.tour.label}`}
+                embedUrl={location.tour.embedUrl}
+                poster={location.tour.poster || '/images/tour-ballantyne.jpg'}
+                caption={
+                  location.tour.type === 'streetview'
+                    ? 'Street View preview of the Rivergate area—schedule an in-person tour for a full campus visit.'
+                    : undefined
+                }
+              />
+            </div>
+          ) : (
+            <div class="card-link" style="cursor: default;">
+              <h3>Tour this campus in person</h3>
+              <p>
+                A dedicated 3D scan is not published for {location.name} yet. Schedule a weekday or Saturday tour to
+                walk the facility with our team.
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="tour-request">
+    <div class="container stack-md">
+      <div>
+        <h2>Request a tour or more information</h2>
+        <p class="lede">
+          We would love to tell you more about Oakcrest and answer any questions you may have. Prefer email?
+          <a href={`mailto:${location.email}`}>{location.email}</a>
+        </p>
+        <p>
+          <Button href={location.googleFormUrl} label="Open tour request form" external />
+        </p>
+      </div>
+      <iframe
+        class="form-frame"
+        src={location.googleFormEmbedUrl}
+        title={`Tour request form for ${location.name}`}
+        loading="lazy">Loading…</iframe>
+    </div>
+  </section>
+</BaseLayout>

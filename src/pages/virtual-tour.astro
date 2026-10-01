@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TourEmbed from '../components/TourEmbed.astro';
+import Button from '../components/Button.astro';
+import { locationsWithTours, locations } from '../data/locations';
+
+const campusParam = Astro.url.searchParams.get('campus');
+const tourLocations = locationsWithTours();
+const initial =
+  tourLocations.find((l) => l.slug === campusParam) ??
+  tourLocations.find((l) => l.slug === 'ballantyne') ??
+  tourLocations[0];
+---
+
+<BaseLayout
+  title="Virtual Tour"
+  description="Take a virtual tour of Oakcrest Preparatory Academy. Matterport and WalkInto facility walkthroughs, plus Street View for Rivergate—then schedule an in-person visit."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Virtual Tour</p>
+      <h1>Take a virtual tour of our facility</h1>
+      <p class="lede">
+        Explore available campus walkthroughs online, then schedule an in-person tour. Saturday tours are offered
+        10:00 AM–12:00 PM at each campus.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container stack-md">
+      <div class="tabs" role="tablist" aria-label="Campus tours" data-tour-tabs>
+        {
+          tourLocations.map((loc, i) => (
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id={`tab-${loc.slug}`}
+              aria-selected={loc.slug === initial.slug ? 'true' : 'false'}
+              aria-controls={`panel-${loc.slug}`}
+              data-campus={loc.slug}
+            >
+              {loc.name}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        tourLocations.map((loc) => (
+          <div
+            class="stack-md"
+            role="tabpanel"
+            id={`panel-${loc.slug}`}
+            aria-labelledby={`tab-${loc.slug}`}
+            hidden={loc.slug !== initial.slug}
+            data-panel={loc.slug}
+          >
+            <div>
+              <h2>
+                {loc.name}: {loc.tour!.label}
+              </h2>
+              <p>
+                {loc.tour!.type === 'matterport' && 'Interactive 3D Matterport walkthrough of our facility.'}
+                {loc.tour!.type === 'walkinto' && 'Interactive 3D WalkInto tour of the Tega Cay campus.'}
+                {loc.tour!.type === 'streetview' &&
+                  'Google Street View look at the Rivergate campus exterior/area—not a full interior 3D model. Visit in person for the complete experience.'}
+              </p>
+            </div>
+            <TourEmbed
+              title={`${loc.name} ${loc.tour!.label}`}
+              embedUrl={loc.tour!.embedUrl}
+              poster={loc.tour!.poster || '/images/tour-ballantyne.jpg'}
+            />
+            <div class="btn-row">
+              <Button href={`/locations/${loc.slug}/#tour-request`} label={`Schedule ${loc.name} tour`} />
+              <Button href={`/locations/${loc.slug}/`} label={`${loc.name} campus details`} variant="secondary" />
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="card-link" style="cursor: default;">
+        <h3>Looking for Springfield or Lakewood Ranch?</h3>
+        <p>
+          Dedicated online 3D tours are not published for every campus yet. Schedule an in-person tour for
+          <a href="/locations/springfield/">Springfield</a>
+          or inquire about
+          <a href="/locations/lakewood-ranch/">Lakewood Ranch (Fall 2026)</a>.
+        </p>
+        <div class="btn-row" style="margin-top: 1rem;">
+          {locations.filter((l) => !l.tour).map((l) => (
+            <Button href={`/locations/${l.slug}/`} label={l.name} variant="secondary" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll('[data-tour-tabs] .tab');
+  const panels = document.querySelectorAll('[data-panel]');
+
+  function selectCampus(campus: string | null) {
+    if (!campus) return;
+    const tab = document.querySelector(`[data-campus="${campus}"]`);
+    if (!tab) return;
+    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+    panels.forEach((panel) => {
+      const match = panel.getAttribute('data-panel') === campus;
+      (panel as HTMLElement).hidden = !match;
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const campus = tab.getAttribute('data-campus');
+      selectCampus(campus);
+      const url = new URL(window.location.href);
+      if (campus) url.searchParams.set('campus', campus);
+      history.replaceState({}, '', url);
+    });
+  });
+
+  selectCampus(new URL(window.location.href).searchParams.get('campus'));
+</script>

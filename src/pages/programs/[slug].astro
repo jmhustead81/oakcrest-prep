@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { programs, getProgram } from '../../data/programs';
+
+export function getStaticPaths() {
+  return programs.map((program) => ({ params: { slug: program.slug } }));
+}
+
+const { slug } = Astro.params;
+const program = getProgram(slug!);
+if (!program) throw new Error(`Unknown program: ${slug}`);
+---
+
+<BaseLayout title={program.title} description={program.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Programs</p>
+      <h1>{program.title}</h1>
+      <p class="lede">{program.summary}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container prose">
+      {program.body.map((para) => <p>{para}</p>)}
+      {
+        program.sections?.map((section) => (
+          <>
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+          </>
+        ))
+      }
+      <div class="btn-row" style="margin-top: 2rem;">
+        <Button href="/locations/" label="Schedule a tour" />
+        <Button href="/programs/" label="All programs" variant="secondary" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

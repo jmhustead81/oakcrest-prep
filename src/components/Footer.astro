@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site';
+import { locations } from '../data/locations';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src={site.logoStacked} alt={site.name} width="120" height="110" loading="lazy" />
+      <p style="margin-top: 1rem; max-width: 28rem;">
+        {site.tagline} Growing the whole child through environment, education, development, and experience.
+      </p>
+    </div>
+    <div>
+      <h3>Campuses</h3>
+      <ul style="list-style: none; padding: 0; margin: 0;" class="stack-sm">
+        {
+          locations.map((loc) => (
+            <li>
+              <a href={`/locations/${loc.slug}/`}>
+                {loc.name}
+                {loc.comingSoon ? ` — ${loc.comingSoon}` : ''}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <ul style="list-style: none; padding: 0; margin: 0;" class="stack-sm">
+        <li><a href="/">Home</a></li>
+        <li><a href="/locations/">Locations</a></li>
+        <li><a href="/virtual-tour/">Virtual Tour</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/classrooms/">Classrooms</a></li>
+        <li><a href="/careers/">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-meta">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>

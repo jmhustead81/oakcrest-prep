@@ -1,0 +1,23 @@
+---
+type Props = {
+  href: string;
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  external?: boolean;
+};
+
+const { href, label = 'Schedule a tour', variant = 'primary', external = false } = Astro.props;
+const className = `btn btn--${variant}`;
+---
+
+{
+  external ? (
+    <a class={className} href={href} target="_blank" rel="noopener noreferrer">
+      {label}
+    </a>
+  ) : (
+    <a class={className} href={href}>
+      {label}
+    </a>
+  )
+}

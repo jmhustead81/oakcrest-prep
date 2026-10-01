@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { classrooms, getClassroom } from '../../data/classrooms';
+
+export function getStaticPaths() {
+  return classrooms.map((room) => ({ params: { slug: room.slug } }));
+}
+
+const { slug } = Astro.params;
+const room = getClassroom(slug!);
+if (!room) throw new Error(`Unknown classroom: ${slug}`);
+
+const idx = classrooms.findIndex((c) => c.slug === room.slug);
+const prev = classrooms[idx - 1];
+const next = classrooms[idx + 1];
+---
+
+<BaseLayout title={room.title} description={room.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Classrooms</p>
+      <h1>{room.title}</h1>
+      <p class="lede">{room.summary}</p>
+      <div class="btn-row" style="margin-top: 1rem;">
+        <Button href="/locations/" label="Schedule a tour" />
+        <Button href="/classrooms/" label="All classrooms" variant="secondary" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container grid-2">
+      <div>
+        <h2>Our {room.title} program offers</h2>
+        <ul>
+          {room.offers.map((item) => <li>{item}</li>)}
+        </ul>
+        <h2>Children engage in</h2>
+        <ul>
+          {room.engage.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Children develop to</h2>
+        <ul>
+          {room.develop.map((item) => <li>{item}</li>)}
+        </ul>
+        <h2>{room.nextStepTitle}</h2>
+        <ul>
+          {room.nextStep.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="container btn-row" style="margin-top: 2rem;">
+      {prev && <Button href={`/classrooms/${prev.slug}/`} label={`← ${prev.title}`} variant="secondary" />}
+      {next && <Button href={`/classrooms/${next.slug}/`} label={`${next.title} →`} variant="secondary" />}
+    </div>
+  </section>
+</BaseLayout>
